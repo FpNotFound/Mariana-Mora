@@ -1,6 +1,7 @@
 package com.example.insw.model;
 
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class Order {
 
@@ -31,6 +32,7 @@ public class Order {
         this.articles = articles;
     }
 
+    @JsonIgnore
     public double getGrossTotal() {
         double total = 0;
 
@@ -41,6 +43,7 @@ public class Order {
         return total;
     }
 
+    @JsonIgnore
     public double getDiscountedTotal() {
         double total = 0;
 

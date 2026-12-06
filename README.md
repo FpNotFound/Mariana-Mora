@@ -1,90 +1,170 @@
-# Proyecto Java Maven
+# Order Management System
 
-Este proyecto es una plantilla base para comenzar a trabajar con aplicaciones Java utilizando Maven. Asegúrate de seguir las instrucciones para configurar tu entorno correctamente y entender cómo contribuir al proyecto.
+Aplicación de escritorio desarrollada en Java que permite gestionar pedidos mediante una interfaz gráfica Swing. El sistema utiliza el patrón arquitectónico **Model-View-Controller (MVC)** y almacena los pedidos en un archivo JSON.
 
-## Tabla de Contenidos
+## Tabla de contenidos
 
 - [Introducción](#introducción)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
 - [Requisitos](#requisitos)
-- [Configuración del Entorno](#configuración-del-entorno)
-- [Estructura del Proyecto](#estructura-del-proyecto)
-- [Compilación y Ejecución](#compilación-y-ejecución)
-- [Contribución](#contribución)
-- [Licencia](#licencia)
-
----
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Instalación y ejecución](#instalación-y-ejecución)
+- [Manual de usuario](#manual-de-usuario)
+- [Almacenamiento de datos](#almacenamiento-de-datos)
 
 ## Introducción
 
-Este es un proyecto base para aprender sobre el uso de **Java** y **Maven**. El objetivo familiarizarse con las buenas prácticas de desarrollo y gestionar dependencias utilizando Maven.
+Order Management es una aplicación Java que permite consultar, crear y eliminar pedidos.
+
+Los datos se almacenan en un archivo JSON (`orders.json`), que funciona como base de datos del sistema. Los cambios realizados se guardan en el archivo para conservarlos después de cerrar y volver a ejecutar la aplicación.
+
+## Funcionalidades
+
+- **Mostrar pedidos:** visualizar los identificadores de todos los pedidos disponibles.
+- **Buscar pedidos:** introducir un ID para consultar los detalles de un pedido.
+- **Crear pedidos:** registrar nuevos pedidos mediante formularios.
+- **Añadir artículos:** incorporar uno o varios artículos a cada pedido.
+- **Validar identificadores:** impedir la creación de pedidos con IDs duplicados.
+- **Eliminar pedidos:** borrar pedidos existentes mediante un botón de eliminación y una confirmación.
+- **Persistencia de datos:** guardar los cambios en `orders.json` para conservarlos al reiniciar la aplicación.
+
+## Tecnologías utilizadas
+
+- Java 17
+- Apache Maven
+- Java Swing
+- Jackson Databind
+- SLF4J
+- Logback
+- JSON
 
 ## Requisitos
 
-Antes de comenzar, asegúrate de tener instalado lo siguiente en tu sistema:
+Antes de ejecutar el proyecto, es necesario tener instalado:
 
-- **Java 8+** (JDK) - Puedes descargarlo desde [Oracle](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html) o [OpenJDK](https://openjdk.java.net/)
-- **Maven** - Puedes instalar Maven siguiendo las instrucciones en su sitio oficial: [https://maven.apache.org/install.html](https://maven.apache.org/install.html)
-- **IDE recomendada:** Visual Studio Code o cualquier editor de tu preferencia con soporte para Java.
+- JDK 17 o superior.
+- Apache Maven.
+- Visual Studio Code, IntelliJ IDEA o Eclipse.
 
-## Configuración del Entorno
-
-### 1. Instalar Java
-Asegúrate de que tienes **Java 8** o una versión superior instalada. Puedes verificarlo con el siguiente comando:
+Para comprobar las instalaciones:
 
 ```bash
 java -version
-```
-
-### 2. Instalar Maven
-Una vez que tengas Java instalado, puedes proceder con la instalación de Maven. Para verificar que Maven esté instalado correctamente, ejecuta el siguiente comando:
-
 mvn -version
-
-### 3. Configurar el IDE
-Para trabajar con este proyecto, puedes usar cualquier IDE que soporte Java, como Visual Studio Code, IntelliJ IDEA, Eclipse, etc. Si estás usando Visual Studio Code, asegúrate de instalar las siguientes extensiones:
-
-Java Extension Pack (de Microsoft)
-Maven for Java
+```
 
 ## Estructura del proyecto
 
-```plaintext
-[NombreDelProyecto]/
+```text
+marianamora/
 ├── src/
-│   └── main/
-│       └── java/
-│           └── com/
-│               └── ejemplo/
-│                   └── App.java
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/example/insw/
+│   │   │       ├── controller/
+│   │   │       │   └── OrderController.java
+│   │   │       ├── model/
+│   │   │       │   ├── Article.java
+│   │   │       │   └── Order.java
+│   │   │       ├── view/
+│   │   │       │   └── OrderView.java
+│   │   │       ├── Main.java
+│   │   │       ├── OrderRepository.java
+│   │   │       ├── Searcher.java
+│   │   │       └── Calculator.java
+│   │   └── resources/
+│   │       └── orders.json
+│   └── test/
 ├── pom.xml
-├── target/
 └── README.md
 ```
 
-## Compilación y ejecución
+## Instalación y ejecución
 
-Para compilar y ejecutar el proyecto, sigue estos pasos:
+1. Clonar el repositorio:
 
-Abre una terminal en la raíz del proyecto.
-
-Ejecuta el siguiente comando para compilar el proyecto:
 ```bash
-mvn clean install
-```
-Para ejecutar la aplicación, usa el siguiente comando:
-```bash
-mvn exec:java
+git clone https://github.com/FpNotFound/Mariana-Mora.git
 ```
 
-## Contribución
+2. Entrar en la carpeta del proyecto:
 
-Si deseas contribuir a este proyecto, por favor sigue estos pasos:
-- Haz un fork del repositorio.
-- Crea una nueva rama (git checkout -b feature-nueva-funcionalidad).
-- Realiza tus cambios y haz commit (git commit -am 'Agregué nueva funcionalidad').
-- Empuja los cambios a tu fork (git push origin feature-nueva-funcionalidad).
-- Crea un pull request.
+```bash
+cd Mariana-Mora
+```
 
-## Licencia
+3. Cambiar a la rama de desarrollo:
 
-Este proyecto está bajo la Licencia MIT - consulta el archivo LICENSE para más detalles.
+```bash
+git checkout develop
+```
+
+4. Compilar el proyecto:
+
+```bash
+mvn clean compile
+```
+
+5. Ejecutar la aplicación:
+
+```bash
+mvn exec:java "-Dexec.mainClass=com.example.insw.Main"
+```
+
+## Manual de usuario
+
+### 1. Pantalla principal
+
+Al iniciar la aplicación, se muestra la ventana Order Management con la lista de IDs de los pedidos disponibles.
+
+### 2. Buscar un pedido
+
+1. Introducir el ID del pedido en el campo Order ID.
+2. Pulsar el botón Search.
+3. Si el pedido existe, se muestran sus detalles.
+4. Si no existe, aparece el mensaje `Order not found.`.
+
+### 3. Crear un pedido
+
+1. Pulsar el botón Create Order.
+2. Introducir un ID único para el nuevo pedido.
+3. Introducir el nombre del artículo.
+4. Introducir la cantidad.
+5. Introducir el precio unitario.
+6. Introducir el descuento, entre 0 y 100.
+7. Indicar si se desea añadir otro artículo.
+8. Al finalizar, el pedido se guarda automáticamente.
+
+Un pedido debe contener al menos un artículo y su identificador no puede estar duplicado.
+
+### 4. Eliminar un pedido
+
+1. Introducir el ID del pedido que se desea eliminar.
+2. Pulsar Delete Order.
+3. Confirmar la eliminación.
+4. El pedido desaparece de la lista y se actualiza el archivo JSON.
+
+## Almacenamiento de datos
+
+Los pedidos se almacenan en:
+
+```text
+src/main/resources/orders.json
+```
+
+Cada pedido contiene:
+
+- `id`: identificador único del pedido.
+- `articles`: lista de artículos asociados.
+
+Cada artículo contiene:
+
+- `name`: nombre del artículo.
+- `quantity`: cantidad.
+- `unitPrice`: precio unitario.
+- `discount`: porcentaje de descuento.
+
+El sistema utiliza Jackson para leer y escribir los datos JSON.
+
+Los cambios realizados mediante la aplicación se guardan en el archivo para que permanezcan disponibles después de reiniciar el programa.

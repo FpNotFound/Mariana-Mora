@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 
 import com.example.insw.Searcher;
 import com.example.insw.OrderRepository;
+import com.example.insw.ExchangeRateService;
 import com.example.insw.model.Order;
 import com.example.insw.model.Article;
 import com.example.insw.view.OrderView;
@@ -27,6 +28,7 @@ public class OrderController {
     private List<Order> orders;
     private Searcher searcher;
     private OrderRepository repository;
+    private ExchangeRateService exchangeRateService;
 
     public OrderController(OrderView view, List<Order> orders,
                            OrderRepository repository) {
@@ -35,6 +37,7 @@ public class OrderController {
         this.orders = orders;
         this.searcher = new Searcher();
         this.repository = repository;
+        this.exchangeRateService = new ExchangeRateService();
 
         view.getSearchButton().addActionListener(new ActionListener() {
             @Override
@@ -58,6 +61,32 @@ public class OrderController {
         });
     }
 
+    private void showOrderWithCurrentRate(Order order) {
+
+        if (order == null) {
+            view.displayOrder(null, 0);
+            return;
+        }
+
+        try {
+            double rate = exchangeRateService.getEuroToDollarRate();
+            view.displayOrder(order, rate);
+
+        } catch (IOException ex) {
+            view.displayMessage(
+                    "Could not retrieve the EUR/USD exchange rate.\n"
+                    + "Please check your internet connection.\n\n"
+                    + "Error: " + ex.getMessage()
+            );
+
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            view.displayMessage(
+                    "Exchange rate request was interrupted."
+            );
+        }
+    }
+
     private void searchOrder() {
 
         String id = view.getSearchId();
@@ -73,10 +102,10 @@ public class OrderController {
                     .findFirst()
                     .orElse(null);
 
-            view.displayOrder(order, 1.0744464);
+            showOrderWithCurrentRate(order);
 
         } else {
-            view.displayOrder(null, 1.0744464);
+            view.displayOrder(null, 0);
         }
     }
 
@@ -161,7 +190,8 @@ public class OrderController {
                         discount < 0 || discount > 100) {
 
                     JOptionPane.showMessageDialog(
-                            view, "Invalid values. Check quantity, price and discount."
+                            view,
+                            "Invalid values. Check quantity, price and discount."
                     );
                     continue;
                 }
@@ -203,7 +233,7 @@ public class OrderController {
             repository.saveOrders(orders);
 
             view.updateOrderList(orders);
-            view.displayOrder(newOrder, 1.0744464);
+            showOrderWithCurrentRate(newOrder);
 
             log.info("Created order: {}", id);
 
@@ -268,7 +298,9 @@ public class OrderController {
             repository.saveOrders(orders);
 
             view.updateOrderList(orders);
-            view.displayMessage("Order " + id + " deleted successfully.");
+            view.displayMessage(
+                    "Order " + id + " deleted successfully."
+            );
 
             log.info("Deleted order: {}", id);
 
